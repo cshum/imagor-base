@@ -194,7 +194,6 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
-      # QEMU emulates every extension by default, so pin an ARMv8.0 core (Raspberry Pi 3).
       - name: Check arm64 runs on ARMv8.0
         if: steps.image.outputs.exists != 'true'
         run: |
