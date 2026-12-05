@@ -7,7 +7,7 @@ case "$(uname -m)" in
     arch_flags="-msse4"
     ;;
   aarch64)
-    arch_flags="-march=armv8.2-a+fp16"
+    arch_flags="-march=armv8-a"
     ;;
   *)
     echo "unsupported architecture: $(uname -m)" >&2
