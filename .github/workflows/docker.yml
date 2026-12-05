@@ -194,6 +194,14 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
+      - name: Check arm64 runs on ARMv8.0
+        if: steps.image.outputs.exists != 'true'
+        run: |
+          docker run --rm --platform linux/arm64 -e QEMU_CPU=cortex-a53 \
+            --entrypoint /opt/imagor/bin/vips \
+            ghcr.io/cshum/imagor-base:${{ steps.versions.outputs.image_tag }} \
+            black /tmp/check.png 64 64
+
   build-dev:
     name: Publish imagor base (${{ matrix.variant.name }})
     runs-on: ubuntu-latest
