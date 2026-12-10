@@ -128,7 +128,7 @@ COPY --from=builder /etc/profile.d/imagor-base.sh /etc/profile.d/imagor-base.sh
 RUN rm -rf /opt/imagor/lib/pkgconfig /opt/imagor/lib/cmake
 
 ENV PKG_CONFIG_PATH=/opt/imagor/lib/pkgconfig
-ENV CGO_CFLAGS=-I/opt/imagor/include
+ENV CGO_CFLAGS="-O3 -I/opt/imagor/include"
 ENV CGO_LDFLAGS="-L/opt/imagor/lib -Wl,-rpath,/opt/imagor/lib"
 ENV LD_LIBRARY_PATH=/opt/imagor/lib
 ENV FONTCONFIG_PATH=/etc/fonts
@@ -149,7 +149,7 @@ COPY --from=builder-reuse /etc/profile.d/imagor-base.sh /etc/profile.d/imagor-ba
 RUN rm -rf /opt/imagor/lib/pkgconfig /opt/imagor/lib/cmake
 
 ENV PKG_CONFIG_PATH=/opt/imagor/lib/pkgconfig
-ENV CGO_CFLAGS=-I/opt/imagor/include
+ENV CGO_CFLAGS="-O3 -I/opt/imagor/include"
 ENV CGO_LDFLAGS="-L/opt/imagor/lib -Wl,-rpath,/opt/imagor/lib"
 ENV LD_LIBRARY_PATH=/opt/imagor/lib
 ENV FONTCONFIG_PATH=/etc/fonts
