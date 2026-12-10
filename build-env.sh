@@ -19,7 +19,7 @@ cat <<EOF
 export PATH="/opt/imagor/bin:/root/.cargo/bin:\$PATH"
 export PKG_CONFIG_LIBDIR=/opt/imagor/lib/pkgconfig
 export PKG_CONFIG_PATH=/opt/imagor/lib/pkgconfig
-export CGO_CFLAGS="-I/opt/imagor/include"
+export CGO_CFLAGS="-O3 -I/opt/imagor/include"
 export CGO_LDFLAGS="-L/opt/imagor/lib -Wl,-rpath,/opt/imagor/lib"
 export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
 export CARGO_PROFILE_RELEASE_LTO=true
