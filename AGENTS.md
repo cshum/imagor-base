@@ -22,4 +22,4 @@ For automated agents and anyone new here. Only what the code and `README.md` do 
 
 ## Downstream consumers
 
-- Merging here does not update downstream images (`imagor`, `imagorvideo`, `imagorface`, `imagor-studio`) until their `Dockerfile` `BASE_IMAGE` pin is updated to the new tag.
+- Merging here does not update downstream images (`imagor`, `imagorvideo`, `imagorvision`, `imagorface`, `imagor-studio`) until their `Dockerfile` `BASE_IMAGE` pin is updated to the new tag.
